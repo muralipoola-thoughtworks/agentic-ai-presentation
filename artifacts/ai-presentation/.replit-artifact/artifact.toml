@@ -1,0 +1,31 @@
+kind = "slides"
+previewPath = "/"
+title = "AI & Agentic AI Presentation"
+version = "1.0.0"
+id = "artifacts/ai-presentation"
+router = "path"
+
+[[integratedSkills]]
+name = "slides"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23184
+
+[services.development]
+run = "pnpm --filter @workspace/ai-presentation run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ai-presentation", "run", "build" ]
+publicDir = "artifacts/ai-presentation/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23184"
+BASE_PATH = "/"
